@@ -1,0 +1,16 @@
+name            = "cf-demo-auth"
+main            = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# ─── D1 Database Binding ───────────────────────────────────────────────────────
+# Run: wrangler d1 create cf-demo-users
+# Then replace <YOUR_D1_DATABASE_ID> with the ID printed by that command.
+[[d1_databases]]
+binding      = "DB"
+database_name = "cf-demo-users"
+database_id  = "<YOUR_D1_DATABASE_ID>"
+
+# ─── Secrets (set via Wrangler CLI — never stored in this file) ────────────────
+# wrangler secret put TURNSTILE_SECRET_KEY
+#   Value: your Turnstile Secret Key from the Cloudflare Dashboard
+#   For local testing use the always-pass test secret: 1x0000000000000000000000000000000AA

@@ -1,0 +1,19 @@
+name            = "cf-demo-turnstile"
+main            = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# ─── Public Variables ──────────────────────────────────────────────────────────
+# The Turnstile SITE KEY is public (embedded in HTML served to browsers).
+# Replace with your actual site key from the Cloudflare Dashboard.
+# For local testing use the always-pass test key: 1x00000000000000000000AA
+[vars]
+TURNSTILE_SITE_KEY = "1x00000000000000000000AA"
+
+# ─── Service Bindings ──────────────────────────────────────────────────────────
+# Gives the Turnstile Frontend private access to the Auth Backend Worker.
+[[services]]
+binding = "AUTH_BACKEND"
+service = "cf-demo-auth"
+
+# ─── Secrets (set via Wrangler CLI — never stored in this file) ────────────────
+# wrangler secret put TURNSTILE_SECRET_KEY   (not needed here, lives in auth-backend)

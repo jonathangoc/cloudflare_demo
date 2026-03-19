@@ -1,0 +1,14 @@
+name            = "cf-demo-hub"
+main            = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# ─── Routes ────────────────────────────────────────────────────────────────────
+# Uncomment and fill in after deploying to Cloudflare
+# routes = [{ pattern = "demo.yourdomain.com", custom_domain = true }]
+
+# ─── Service Bindings ──────────────────────────────────────────────────────────
+# Gives the Hub private, zero-latency access to the Turnstile Frontend Worker.
+# The bound Worker is NOT reachable from the public Internet on its own.
+[[services]]
+binding = "TURNSTILE_DEMO"
+service = "cf-demo-turnstile"
